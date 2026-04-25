@@ -1,0 +1,17 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<h2>MDMS Dashboard</h2>
+<div id="data"></div>
+<script>
+async function load(){
+  const res = await fetch("http://localhost:8080/readings");
+  const data = await res.json();
+  document.getElementById("data").innerHTML =
+    data.map(d => `<p>${d.meterId} : ${d.value}</p>`).join("");
+}
+setInterval(load,2000);
+</script>
+</body>
+</html>
